@@ -3,27 +3,28 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { InvoiceCta, PageFooterNote, SiteShell } from "@/components/SiteShell";
-import {
-  ESV_MONTH,
-  INCOME_LIMIT,
-  MILITARY_FIXED_MONTH,
-  MIN_WAGE,
-  SINGLE_TAX_FIXED,
-  formatMoney,
-} from "@/lib/fop-tax";
+import { TAX_YEAR, formatMoney, ratesFor } from "@/lib/fop-tax";
 import { TaxCalculator } from "./TaxCalculator";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 const URL = "https://rakhuno.com/kalkulyator-podatkiv-fop";
 
+const RATES = ratesFor(TAX_YEAR);
+const PREV = ratesFor(TAX_YEAR - 1);
+const ESV_MONTH = RATES.esvMonth;
+const MILITARY_FIXED_MONTH = RATES.militaryFixedMonth;
+const SINGLE_TAX_FIXED = RATES.singleTaxFixed;
+const INCOME_LIMIT = RATES.incomeLimit;
+const MIN_WAGE = RATES.minWage;
+
 export const metadata: Metadata = {
-  title: "Податки ФОП 1, 2, 3 група 2026: калькулятор ЄП, ЄСВ, військового збору",
+  title: `Податки ФОП 1, 2, 3 група ${TAX_YEAR}: калькулятор ЄП, ЄСВ, військового збору`,
   description:
-    "Скільки платить ФОП 1, 2 і 3 групи у 2026 році: єдиний податок, ЄСВ 1 902,34 грн і військовий збір. Сума за місяць, ліміт доходу і найближчі терміни сплати.",
+    `Скільки платить ФОП 1, 2 і 3 групи у ${TAX_YEAR} році: єдиний податок, ЄСВ ${formatMoney(ESV_MONTH)} і військовий збір. Сума за місяць, ліміт доходу і найближчі терміни сплати.`,
   alternates: { canonical: URL },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "Калькулятор податків ФОП 2026 · Rakhuno",
+    title: `Калькулятор податків ФОП ${TAX_YEAR} · Rakhuno`,
     description: "Єдиний податок, ЄСВ і військовий збір для 1, 2 і 3 групи — сума і терміни.",
     url: URL,
   },
@@ -31,20 +32,20 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "Скільки платить ФОП 3 групи у 2026 році?",
+    q: `Скільки платить ФОП 3 групи у ${TAX_YEAR} році?`,
     a: `5% від доходу єдиного податку (3% для платників ПДВ), 1% військового збору і ЄСВ ${formatMoney(ESV_MONTH)} на місяць. Наприклад, з доходу 50 000 грн за місяць — 2 500 + 500 + ${formatMoney(ESV_MONTH)}.`,
   },
   {
-    q: "Скільки платить ФОП 2 групи у 2026 році?",
+    q: `Скільки платить ФОП 2 групи у ${TAX_YEAR} році?`,
     a: `Фіксовано: єдиний податок ${formatMoney(SINGLE_TAX_FIXED[2])}, військовий збір ${formatMoney(MILITARY_FIXED_MONTH)} і ЄСВ ${formatMoney(ESV_MONTH)} — разом ${formatMoney(SINGLE_TAX_FIXED[2] + MILITARY_FIXED_MONTH + ESV_MONTH)} на місяць, незалежно від доходу в межах ліміту.`,
   },
   {
-    q: "Який військовий збір для ФОП у 2026 році?",
+    q: `Який військовий збір для ФОП у ${TAX_YEAR} році?`,
     a: `1 і 2 група — ${formatMoney(MILITARY_FIXED_MONTH)} на місяць (10% мінімальної зарплати), до 20 числа поточного місяця. 3 група — 1% від доходу, разом з єдиним податком за квартал.`,
   },
   {
     q: "Коли платити ЄСВ за себе?",
-    a: `Щоквартально, до 20 числа місяця після кварталу. Мінімум за квартал — ${formatMoney(ESV_MONTH * 3)}. Деякі ФОП звільнені від ЄСВ за себе (наприклад, пенсіонери за віком, особи з інвалідністю, мобілізовані) — перевірте умови в ДПС.`,
+    a: `Щоквартально, до 20 числа місяця після кварталу — останній день сплати 19-те. Мінімум за квартал у ${TAX_YEAR} році — ${formatMoney(ESV_MONTH * 3)}; за 4 квартал ${TAX_YEAR - 1} року, який сплачують у січні, — ${formatMoney(PREV.esvMonth * 3)}. Деякі ФОП звільнені від ЄСВ за себе (наприклад, пенсіонери за віком, особи з інвалідністю, мобілізовані) — перевірте умови в ДПС.`,
   },
   {
     q: "Що буде, якщо перевищити ліміт доходу?",
@@ -65,7 +66,7 @@ const faqLd = {
 const appLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Калькулятор податків ФОП 2026 — Rakhuno",
+  name: `Калькулятор податків ФОП ${TAX_YEAR} — Rakhuno`,
   url: URL,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
@@ -81,23 +82,25 @@ export default function TaxCalculatorPage() {
     <>
       <JsonLd data={[appLd, faqLd]} />
       <SiteShell>
-        <h1 className="max-w-3xl font-display text-3xl font-semibold leading-tight text-paper md:text-5xl">
-          Скільки платить ФОП 1, 2 і 3 групи: калькулятор податків 2026
+        <h1 className="max-w-3xl font-display text-2xl font-semibold leading-tight text-paper sm:text-3xl md:text-5xl">
+          Скільки платить ФОП 1, 2 і 3 групи: калькулятор податків {TAX_YEAR}
         </h1>
-        <p className="mt-4 max-w-3xl text-lg text-mist">
+        <p className="mt-3 hidden max-w-3xl text-lg text-mist sm:mt-4 sm:block">
           Оберіть групу і впишіть дохід — побачите єдиний податок, ЄСВ і військовий збір за місяць,
           перевірку ліміту і найближчі дати сплати. Залиште email — нагадаємо за 3 дні до кожного строку.
         </p>
 
-        <div className="mt-8 max-w-3xl">
+        <div className="mt-5 max-w-3xl sm:mt-8">
           <TaxCalculator />
         </div>
 
         <div className="prose-rakhuno mt-12 max-w-3xl space-y-5 text-base leading-relaxed text-paper/90">
-          <h2 className="font-display text-2xl text-paper">Ставки ФОП у 2026 році</h2>
+          <h2 className="font-display text-2xl text-paper">Ставки ФОП у {TAX_YEAR} році</h2>
           <p>
-            Мінімальна зарплата з 1 січня 2026 року — {formatMoney(MIN_WAGE)}. Від неї залежать ЄСВ,
-            військовий збір 1–2 групи, ставка 2 групи і ліміти доходу.
+            Мінімальна зарплата з 1 січня {TAX_YEAR} року — {formatMoney(MIN_WAGE)} (у {PREV.year} році
+            була {formatMoney(PREV.minWage)}). Від неї залежать ЄСВ, військовий збір 1–2 групи, ставка
+            2 групи і ліміти доходу. Ставка 1 групи — 10% прожиткового мінімуму для працездатних осіб (
+            {formatMoney(RATES.subsistenceAble)}).
           </p>
           <div className="not-prose overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm text-mist">
@@ -136,6 +139,17 @@ export default function TaxCalculatorPage() {
             </table>
           </div>
 
+          <p>
+            Що змінилося проти {PREV.year} року: ЄСВ — {formatMoney(ESV_MONTH)} замість{" "}
+            {formatMoney(PREV.esvMonth)} на місяць, військовий збір 1–2 групи —{" "}
+            {formatMoney(MILITARY_FIXED_MONTH)} замість {formatMoney(PREV.militaryFixedMonth)}, єдиний
+            податок 2 групи — {formatMoney(SINGLE_TAX_FIXED[2])} замість{" "}
+            {formatMoney(PREV.singleTaxFixed[2])}, 1 групи — {formatMoney(SINGLE_TAX_FIXED[1])} замість{" "}
+            {formatMoney(PREV.singleTaxFixed[1])}. Відсоткові ставки 3 групи ті самі. Платежі за{" "}
+            {PREV.year} рік, зокрема ЄСВ за 4 квартал у січні, сплачуються за ставками {PREV.year} року —
+            у калькуляторі перемкніть рік.
+          </p>
+
           <h2 className="!mt-10 font-display text-2xl text-paper">Терміни сплати</h2>
           <ul className="list-disc space-y-2 pl-5 text-mist">
             <li>
@@ -148,7 +162,7 @@ export default function TaxCalculatorPage() {
             </li>
             <li>
               <strong className="text-paper/90">ЄСВ:</strong> щоквартально, до 20 числа місяця після
-              кварталу.
+              кварталу — останній день сплати 19-те.
             </li>
           </ul>
           <p>
@@ -174,8 +188,9 @@ export default function TaxCalculatorPage() {
             ))}
           </div>
           <p className="text-sm text-mist">
-            Розрахунок довідковий і не є податковою консультацією. Ставки — за даними на листопад 2026
-            року; звіряйте суми й дати з ДПС.
+            Розрахунок довідковий і не є податковою консультацією. Ставки {TAX_YEAR} року — за
+            Законом про Держбюджет-{TAX_YEAR}, який Верховна Рада ухвалила 10 грудня 2026 року; звіряйте
+            суми й дати з ДПС.
           </p>
         </div>
 

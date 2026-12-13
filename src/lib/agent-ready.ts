@@ -82,7 +82,7 @@ export const PRIORITY_PAGES: Record<string, { title: string; summary: string }> 
     summary: "Сума цифрами → прописом українською (гривні, копійки) для рахунку чи акту.",
   },
   "/kalkulyator-podatkiv-fop": {
-    title: "Калькулятор податків ФОП 2026",
+    title: "Калькулятор податків ФОП 2027",
     summary: "Єдиний податок, ЄСВ і військовий збір для 1–3 групи: сума за місяць, ліміт і терміни сплати.",
   },
   "/guides": {

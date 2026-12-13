@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { leadTransactionId, trackAdsConversion, trackEvent } from "@/lib/analytics";
 import {
+  TAX_YEAR,
+  TAX_YEARS,
   calcMonthly,
   formatMoney,
   upcomingDeadlines,
@@ -22,6 +24,7 @@ const dateFmt = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long"
 export function TaxCalculator() {
   const [group, setGroup] = useState<FopGroup>(3);
   const [vat, setVat] = useState(false);
+  const [year, setYear] = useState(TAX_YEAR);
   const [incomeRaw, setIncomeRaw] = useState("50 000");
   const [now, setNow] = useState<Date | null>(null);
   const [email, setEmail] = useState("");
@@ -31,7 +34,9 @@ export function TaxCalculator() {
   useEffect(() => setNow(new Date()), []);
 
   const income = parseIncome(incomeRaw);
-  const r = useMemo(() => calcMonthly(group, income, vat), [group, income, vat]);
+  const r = useMemo(() => calcMonthly(group, income, vat, year), [group, income, vat, year]);
+  // Before 1 January the default year is still ahead: say which payments it applies to.
+  const yearAhead = now !== null && year > now.getFullYear();
   const deadlines = useMemo(() => (now ? upcomingDeadlines(group, now, 5) : []), [group, now]);
 
   const next = deadlines[0];
@@ -43,8 +48,41 @@ export function TaxCalculator() {
     trackEvent("tax_reminder_start", { group });
   }
 
+  // On a phone the signup box sits about two screens below the group buttons, so most
+  // visitors never reach it. Once they use the calculator, a bar pinned to the bottom of the
+  // screen shows the total and leads to the box. It hides while the box itself is on screen.
+  const reminderBox = useRef<HTMLDivElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
+  const [used, setUsed] = useState(false);
+  const [boxOnScreen, setBoxOnScreen] = useState(false);
+
+  useEffect(() => {
+    const el = reminderBox.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setBoxOnScreen(entry.isIntersecting), {
+      threshold: 0.4,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const showBar = used && !boxOnScreen && leadState !== "done";
+
+  function goToReminder() {
+    trackEvent("tax_reminder_bar_click", { group });
+    reminderBox.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    emailInput.current?.focus({ preventScroll: true });
+  }
+
+  function pickYear(y: number) {
+    setYear(y);
+    setUsed(true);
+    trackEvent("tax_calc_year", { year: y });
+  }
+
   function pickGroup(g: FopGroup) {
     setGroup(g);
+    setUsed(true);
     trackEvent("tax_calc_group", { group: g });
   }
 
@@ -92,6 +130,32 @@ export function TaxCalculator() {
         ))}
       </div>
 
+      <div className="mt-4 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Рік ставок">
+        <span className="text-sm text-mist">Ставки за</span>
+        {TAX_YEARS.map((y) => (
+          <button
+            key={y}
+            type="button"
+            role="radio"
+            aria-checked={year === y}
+            onClick={() => pickYear(y)}
+            className={`rounded-full border px-3 py-1 text-sm font-semibold transition ${
+              year === y
+                ? "border-signal bg-signal text-ink"
+                : "border-white/15 text-paper hover:border-signal"
+            }`}
+          >
+            {y} рік
+          </button>
+        ))}
+      </div>
+      {yearAhead ? (
+        <p className="mt-2 text-xs text-mist">
+          Суми {year} року діють для платежів за періоди з 1 січня {year}. Платежі за {year - 1} рік
+          (зокрема ЄСВ за 4 квартал) рахуються за ставками {year - 1}.
+        </p>
+      ) : null}
+
       <label htmlFor="income" className="mt-5 block font-display text-lg text-paper">
         Дохід за місяць
       </label>
@@ -99,7 +163,10 @@ export function TaxCalculator() {
         id="income"
         inputMode="decimal"
         value={incomeRaw}
-        onChange={(e) => setIncomeRaw(e.target.value)}
+        onChange={(e) => {
+          setIncomeRaw(e.target.value);
+          setUsed(true);
+        }}
         className="mt-2 w-full rounded-xl border border-white/15 bg-ink px-4 py-3 text-lg text-paper outline-none focus:border-signal"
       />
       <p className="mt-1 text-xs text-mist">
@@ -152,11 +219,11 @@ export function TaxCalculator() {
         </p>
       ) : (
         <p className="mt-3 text-xs text-mist">
-          Ліміт доходу {group} групи у 2026 році: {formatMoney(r.limit)} на рік.
+          Ліміт доходу {group} групи у {year} році: {formatMoney(r.limit)} на рік.
         </p>
       )}
 
-      <div className="mt-5 rounded-xl border border-signal/60 bg-ink/80 p-4">
+      <div ref={reminderBox} className="mt-5 rounded-xl border border-signal/60 bg-ink/80 p-4">
         <p className="font-display text-lg text-paper">
           Нагадаємо, коли платити
         </p>
@@ -172,29 +239,35 @@ export function TaxCalculator() {
         {leadState === "done" ? (
           <p className="mt-3 text-sm text-signal">Готово. Перевірте пошту — там найближчі дати.</p>
         ) : (
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              void subscribe();
+            }}
+            className="mt-3 flex flex-col gap-2 sm:flex-row"
+          >
             <input
+              ref={emailInput}
               type="email"
+              inputMode="email"
+              enterKeyHint="send"
               autoComplete="email"
               placeholder="you@email.com"
               aria-label="Email для нагадувань"
               value={email}
               onFocus={startReminder}
               onChange={(e) => setEmail(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") void subscribe();
-              }}
               className="min-w-0 flex-1 rounded-xl border border-white/15 bg-ink px-4 py-3 text-paper outline-none focus:border-signal"
             />
             <button
-              type="button"
+              type="submit"
               disabled={leadState === "busy"}
-              onClick={() => void subscribe()}
               className="rounded-xl bg-signal px-5 py-3 font-semibold text-ink disabled:opacity-60"
             >
               {leadState === "busy" ? "…" : "Нагадати мені"}
             </button>
-          </div>
+          </form>
         )}
         {leadState === "error" ? (
           <p className="mt-2 text-sm text-red-300">Перевірте email і спробуйте ще раз.</p>
@@ -243,6 +316,26 @@ export function TaxCalculator() {
           Створити рахунок
         </Link>
       </div>
+
+      {showBar ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-signal/40 bg-ink/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+            <p className="min-w-0 text-xs leading-tight text-mist">
+              Разом за місяць
+              <span className="block whitespace-nowrap font-display text-lg font-semibold tabular-nums text-signal">
+                {formatMoney(r.total)}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={goToReminder}
+              className="shrink-0 rounded-xl bg-signal px-4 py-3 text-sm font-semibold text-ink"
+            >
+              Нагадати про терміни
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

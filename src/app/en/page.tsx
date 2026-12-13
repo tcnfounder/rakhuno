@@ -45,14 +45,14 @@ const features = [
   },
   {
     title: "Free templates and tools",
-    text: "Word and Excel invoice templates, an amount-in-words converter and a 2026 FOP tax calculator.",
+    text: "Word and Excel invoice templates, an amount-in-words converter and a 2027 FOP tax calculator.",
   },
 ];
 
 const tools = [
   { href: "/en/invoice", label: "Invoice generator", note: "The main tool, in English: invoice PDF" },
   { href: "/suma-propysom", label: "Amount in words", note: "Any sum written out in Ukrainian" },
-  { href: "/kalkulyator-podatkiv-fop", label: "FOP tax calculator 2026", note: "Single tax and YeSV" },
+  { href: "/kalkulyator-podatkiv-fop", label: "FOP tax calculator 2027", note: "Single tax and YeSV" },
   { href: "/guides", label: "Guides", note: "Templates and how-tos, in Ukrainian" },
 ];
 
