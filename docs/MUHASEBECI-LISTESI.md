@@ -1,14 +1,16 @@
 # Muhasebeci görüşmeleri: liste, mesaj, takip
 
-Hazırlandığı tarih: 2026-12-13. Karar tarihi: **10 Ocak 2027** (bkz. `B2B-MUHASEBECI-STRATEJI.md`, bölüm 8).
+Hazırlandığı tarih: 2026-12-13. Karar tarihi: **10 Ocak 2027**.
 
-**Amaç:** 15 görüşme. Soru tek: ekstre toplamak ve gelir defteri muhasebecinin gerçek derdi mi, çözülse para verir mi?
+**Yön değişti (13 Aralık):** araştırma "ekstre topla, defteri çıkar" fikrini çürüttü; bkz. `reports/Rakhuno B2B dönüşüm seçenekleri.md`. Mesajlar artık e-ticaret FOP'larının gelir mutabakatını soruyor. `B2B-MUHASEBECI-STRATEJI.md` eski yönü anlatıyor.
+
+**Amaç:** 10-15 görüşme. Soru tek: çevrimiçi satış yapan müşterilerde gelirin eksiksiz olduğunu doğrulamak (banka, NovaPay, pazar yeri, ПРРО) muhasebecinin gerçek derdi mi, çözülse para verir mi?
 
 **Önemli:** Bu liste web aramasıyla çıkarıldı. Adresler arama sonuçlarından alındı; her profili tek tek açıp doğrulamadım. Takipçi ve müşteri sayıları kişilerin kendi beyanı. Mesajı göndermeden önce profili aç, ismin ve kanalın doğru olduğuna bak.
 
 ## Nasıl kullanılır
 
-1. A grubundan başla: tek başına çalışan, onlarca FOP yöneten muhasebeciler. Aradığımız kişi bu.
+1. A grubundan başla: tek başına çalışan, onlarca FOP yöneten muhasebeciler. Önce ПРРО veya ticaret müşterisi ilan edenlere yaz (4 ve 18 numara); profili açınca çevrimiçi satıcılarla çalıştığını gördüklerini öne al.
 2. Günde en çok 8-10 mesaj at. Instagram toplu mesajı spam sayıp hesabı kısıtlayabilir.
 3. Her mesajı kişiye göre bir cümleyle değiştir (aşağıda "kanca" sütunu).
 4. Cevap vereni tabloya işle. Satış yapma, soru sor.
@@ -63,7 +65,7 @@ Bunlarda karar veren kişi büronun sahibi. Sitedeki form yerine Telegram veya e
 | 36 | БІП | [bip.net.ua](https://bip.net.ua/articles/fop-3-grupa/) · Telegram `@bip_net_ua` | FOP ve ТОВ muhasebe ve hukuk |
 | 37 | Kompanion | [kompanion.online](https://kompanion.online/it-frylanc-podatky-ukrayina-2026/) | IT serbest çalışan vergileri |
 
-13, 25, 27, 34, 35 ve 37 numaralar döviz geliri ve birden çok ödeme sistemiyle çalışıyor. Strateji belgesindeki "çok bankalı müşteri" boşluğu en çok bunlarda görünür; onlara ekstre sorusunu döviz üzerinden sor.
+13, 25, 27, 34, 35 ve 37 numaralar döviz geliri ve Payoneer/Wise ile çalışıyor. Bu, mutabakat yönü tutmazsa geri çekileceğimiz yedek yön (döviz modülü); onlara 2 numaralı mesajı gönder. 36 numara (БІП), araştırmadaki "müşteri ödeme sistemini haber vermeden değiştirdi" vakasını yayımlayan büro; ilk yazılacaklardan.
 
 ## C. Topluluklar (özel mesaj değil, tek gönderi)
 
@@ -87,7 +89,7 @@ Göndermeden önce her grubun kurallarına bak. Reklam yasaksa soruyu anket olar
 >
 > Не продаю нічого. Хочу зрозуміти роботу бухгалтера ФОП зсередини, перш ніж щось будувати. Одне питання:
 >
-> **скільки часу на місяць у вас іде на те, щоб зібрати з клієнтів виписки й звести дохід для книги обліку?**
+> **чи є серед ваших клієнтів ФОП, які продають онлайн (Prom, Rozetka, Instagram, післяплата Нової пошти), і як ви перед декларацією перевіряєте, що бачите весь їхній дохід?**
 >
 > Якщо зручно — відповідайте хоч одним реченням. Якщо знайдете 15 хвилин на дзвінок чи голосове, буду дуже вдячний і поділюся тим, що почую від інших бухгалтерів.
 
@@ -97,33 +99,37 @@ Göndermeden önce her grubun kurallarına bak. Reklam yasaksa soruyu anket olar
 >
 > Нічого не продаю, досліджую роботу бухгалтерів ФОП. Бачу, що ви ведете клієнтів з валютним доходом. Одне питання:
 >
-> **як ви збираєте виписки, коли в клієнта кілька банків і Payoneer чи Wise, і скільки часу йде на перерахунок доходу за курсом НБУ?**
+> **коли гроші клієнта заходять через Payoneer чи Wise, чим ви рахуєте дохід за курсом НБУ на дату надходження — програмою (якою?) чи в Excel — і чи доводилося виправляти декларацію через помилку в такому розрахунку?**
 >
 > Буду вдячний навіть за коротку відповідь.
 
 ### 3. Cevap gelirse: görüşme soruları
 
-Sırayla sor, araya girme, not al.
+Sırayla sor, araya girme, not al. İlk iki soru bilerek açık: mutabakat derdini muhasebeci kendiliğinden anıyor mu, onu ölçüyoruz. 3. sorudan önce ipucu verme.
 
-1. Скільки у вас клієнтів-ФОП і в яких вони банках?
-2. Як ви зараз отримуєте від них виписки? (Privat24 «групи ФОП», пошта, Telegram, фото?)
-3. Скільки годин на тиждень іде на книгу обліку доходів?
-4. Що в цій роботі дратує найбільше?
-5. Чим користуєтеся зараз і скільки за це платите?
-6. Якби хтось зібрав виписки за вас і віддав готову книгу обліку на перевірку — скільки це було б варте на місяць?
+1. Скільки у вас клієнтів-ФОП і скільки з них продають онлайн або мають ПРРО?
+2. Який клієнт забрав у вас найбільше часу минулого кварталу і чому?
+3. З яких джерел ви збираєте дохід клієнта, що торгує онлайн? (виписка банку, реєстр NovaPay, звіт маркетплейсу, чеки ПРРО, LiqPay чи WayForPay?)
+4. Чи бувало, що клієнт підключив новий спосіб оплати й не сказав вам? Як ви це помітили?
+5. Чим користуєтеся зараз (Вчасно.Звіт, Taxer, Excel) і скільки платите? Чи звіряє програма ці джерела між собою?
+6. Якби перед декларацією ви отримували по клієнту звіт — де дохід не сходиться між джерелами, що пораховано двічі, де немає чека — скільки це було б варте на місяць за одного клієнта?
+7. Чи змогли б ви оплатити такий сервіс карткою іноземній компанії, чи вам потрібен акт від українського ФОП?
 
-Sonda tek teklif: «Можу зробити це вручну для 2–3 ваших клієнтів за 4 квартал, безкоштовно — щоб ви побачили результат. Спробуємо?»
+Sonda tek teklif: «Можу зробити таку звірку вручну для 2–3 ваших клієнтів за 4 квартал, безкоштовно. Потрібні знеособлені файли: виписка банку, реєстр NovaPay, звіт маркетплейсу, чеки ПРРО. Файли видалю за 24 години після звіту. Спробуємо?»
+
+Bu teklif bir söz: dosyaları gerçekten 24 saat içinde sil. Gelir tarihi kuralını (fiş günü mü, paranın geldiği gün mü) muhasebeciye sor, kendin seçme.
 
 ### 4. Topluluk gönderisi
 
 > Колеги, питання до тих, хто веде ФОП.
 >
 > Що забирає у вас найбільше часу щокварталу?
-> 1 — зібрати виписки з клієнтів
-> 2 — розділити дохід і не-дохід у виписці
+> 1 — звірити дохід з різних джерел (банк, NovaPay, маркетплейс, ПРРО)
+> 2 — клієнт не каже про нові способи оплати
 > 3 — валютний дохід і курс НБУ
-> 4 — нагадувати клієнтам про податки
-> 5 — інше (напишіть)
+> 4 — збої в Електронному кабінеті
+> 5 — зібрати виписки й документи з клієнтів
+> 6 — інше (напишіть)
 >
 > Роблю безкоштовний сервіс для ФОП і хочу зрозуміти, де справжній біль. Результатами поділюся тут.
 
@@ -135,13 +141,16 @@ Sonda tek teklif: «Можу зробити це вручну для 2–3 ва�
 
 Her görüşmeden sonra doldur.
 
-| # | Kim | Gönderildi | Cevap | Müşteri sayısı | Ekstre ilk 3 dertte mi | Ne öderdi | Pilot ister mi |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| # | Kim | Gönderildi | Cevap | FOP / e-ticaret müşterisi | Mutabakatı kendiliğinden andı mı | Bugünkü araç ve ücreti | Müşteri başına ne öderdi | Dosya verir mi |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
 
 ## 10 Ocak'ta karar
 
-- **Devam:** 15 görüşmenin en az 8'inde ekstre toplamak ilk 3 dertten biri **ve** en az 3 kişi ön ödeme yapıyor ya da "bitince alırım" diyor.
-- **Dur:** değilse B2B'yi bırak.
+Eşikler rapordaki önerilerdir, ölçümden gelmez.
+
+- **Devam:** en az 5 görüşmede gelir mutabakatı ilk 3 dert arasında anılıyor, en az 3 muhasebeci gerçek dosya veriyor **ve** en az 3 kişi ödüyor ya da yazılı söz veriyor.
+- **Dur:** bunlardan biri tutmuyorsa, ya da Вчасно.Звіт veya Taxer bu mutabakatı zaten düzgün yapıyorsa (5. sorunun cevapları bunu gösterir).
+- **Durursa:** yedek yön döviz modülü; 2 numaralı mesajın cevapları onun için ilk veri.
 
 Hız hesabı: 37 kişiden 15 görüşme çıkması için yaklaşık %40 cevap gerekir; soğuk mesajda bu yüksek. Cevap oranı düşük kalırsa C grubundaki gönderilere ve A grubundaki kişilerin önerdiği meslektaşlara yaslan. Listeyi 60-70 kişiye çıkarmam gerekirse söyle.
