@@ -8,7 +8,7 @@ import { ProWaitlistForm } from "./ProWaitlistForm";
 export const metadata: Metadata = {
   title: "Rakhuno Pro і кабінет бухгалтера — скоро",
   description:
-    "Рахунок-посилання з оплатою за QR, автонагадування клієнтам, а для бухгалтерів — виписки клієнтів у Telegram і книга обліку доходів зі ШІ.",
+    "Рахунок-посилання з оплатою за QR і автонагадування клієнтам. Для бухгалтерів — пілот звірки доходу ФОП перед декларацією.",
   alternates: { canonical: "https://rakhuno.com/pro" },
   robots: { index: false, follow: true },
   openGraph: {
@@ -19,11 +19,10 @@ export const metadata: Metadata = {
 };
 
 const ACCOUNTANT_FEATURES = [
-  "Клієнти надсилають виписки з будь-якого банку в Telegram-бот — без нагадувань у Viber",
-  "ШІ відділяє дохід від повернень і власних переказів, валюту перераховує за курсом НБУ",
-  "Книга обліку доходів по кожному ФОП — в Excel і PDF",
-  "Ліміти доходу й найближчі терміни всіх клієнтів на одному екрані",
-  "Автонагадування клієнтам: сума податку, реквізити, дата",
+  "Звірка доходу клієнта за квартал: банк, NovaPay, маркетплейс, ПРРО",
+  "Надходження без чека й суми, пораховані двічі",
+  "Способи оплати, про які клієнт не сказав",
+  "Залишок до ліміту групи з урахуванням усіх джерел",
 ];
 
 const card = "rounded-2xl border border-white/10 bg-ink/60 p-5 md:p-6";
@@ -38,7 +37,7 @@ export default function ProPage() {
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-mist">
           Безкоштовний рахунок-фактура залишається безкоштовним. Pro — для тих, хто хоче, щоб клієнти
-          платили швидше, а бухгалтери витрачали менше часу на виписки.
+          платили швидше. Бухгалтерам — окремий пілот звірки доходу.
         </p>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -56,19 +55,19 @@ export default function ProPage() {
           </section>
 
           <section id="buhgalteram" className={`${card} scroll-mt-24`}>
-            <h2 className="font-display text-2xl text-paper">Кабінет бухгалтера</h2>
-            <p className="mt-1 text-paper">
-              від <span className="font-display text-3xl font-semibold text-signal">690 грн</span> / міс
-            </p>
+            <h2 className="font-display text-2xl text-paper">Бухгалтерам: звірка доходу</h2>
+            <p className="mt-1 text-paper">Пілот за 4 квартал — безкоштовно</p>
             <ul className="mt-4 space-y-2 text-mist">
               {ACCOUNTANT_FEATURES.map((f) => (
                 <li key={f}>· {f}</li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-paper">
-              15 днів безкоштовно на ваших реальних клієнтах. Ціна залежить від кількості ФОП: до 15 — 690
-              грн, до 50 — 1 490 грн, до 150 — 2 990 грн на місяць.
-            </p>
+            <a
+              href="/buhgalteram"
+              className="mt-5 inline-flex rounded-full bg-signal px-5 py-2.5 font-semibold text-ink transition hover:bg-white"
+            >
+              Умови пілоту й заявка
+            </a>
           </section>
         </div>
 
@@ -77,7 +76,7 @@ export default function ProPage() {
         </div>
 
         <p className="mt-10 max-w-2xl text-xs text-muted">
-          Rakhuno не є податковим консультантом. Розрахунки ШІ — чернетка, яку перевіряє бухгалтер.
+          Rakhuno не є податковим консультантом. Звірка — це перелік розходжень, який перевіряє бухгалтер.
         </p>
       </SiteShell>
       <SiteFooter />

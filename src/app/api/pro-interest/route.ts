@@ -6,8 +6,17 @@ import { getWorkerEnv, type WorkerEnv } from "@/lib/brevo-drip";
  * welcome/drip flow, so the original lead attribution stays intact.
  */
 
-const PLANS = new Set(["fop", "accountant"]);
-const ATTRS = ["PRO_INTEREST", "PRO_INTEREST_AT", "PRO_CLIENTS", "PRO_FROM"];
+const PLANS = new Set(["fop", "accountant", "accountant_pilot"]);
+const ATTRS = [
+  "PRO_INTEREST",
+  "PRO_INTEREST_AT",
+  "PRO_CLIENTS",
+  "PRO_FROM",
+  // Accountant pilot application (/buhgalteram).
+  "PILOT_ECOM_CLIENTS",
+  "PILOT_SOURCES",
+  "PILOT_CONTACT",
+];
 
 let attrsReady = false;
 
@@ -63,6 +72,14 @@ export async function POST(req: NextRequest) {
   };
   const clients = clean(body.clients, 10);
   if (clients) attributes.PRO_CLIENTS = clients;
+  if (plan === "accountant_pilot") {
+    const ecom = clean(body.ecomClients, 10);
+    if (ecom) attributes.PILOT_ECOM_CLIENTS = ecom;
+    const sources = clean(body.sources, 120);
+    if (sources) attributes.PILOT_SOURCES = sources;
+    const contact = clean(body.contact, 80);
+    if (contact) attributes.PILOT_CONTACT = contact;
+  }
 
   const headers = {
     accept: "application/json",
