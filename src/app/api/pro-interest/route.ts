@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getWorkerEnv, type WorkerEnv } from "@/lib/brevo-drip";
+import { sendHtmlEmail } from "@/lib/tax-reminders";
 
 /**
  * Pro waitlist. Records interest on the Brevo contact without touching SOURCE or the
@@ -41,6 +42,28 @@ async function ensureAttrs(env: WorkerEnv) {
 
 function clean(value: unknown, max = 60) {
   return typeof value === "string" ? value.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, max) : "";
+}
+
+const esc = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+/**
+ * Tells the owner about a pilot application: it is otherwise visible only inside Brevo, and an
+ * accountant who applied expects an answer within days. A failed notice never fails the request.
+ */
+async function notifyPilotApplication(env: WorkerEnv, email: string, attributes: Record<string, string>) {
+  const to = process.env.PILOT_NOTIFY_EMAIL || "info@rakhuno.com";
+  const rows: [string, string][] = [
+    ["Email", email],
+    ["Telegram / telefon", attributes.PILOT_CONTACT || "—"],
+    ["FOP sayısı", attributes.PRO_CLIENTS || "—"],
+    ["Çevrimiçi satan", attributes.PILOT_ECOM_CLIENTS || "—"],
+    ["Gelir kaynakları", attributes.PILOT_SOURCES || "—"],
+  ];
+  const html = `<p>rakhuno.com/buhgalteram üzerinden yeni pilot başvurusu.</p><table>${rows
+    .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td>${esc(v)}</td></tr>`)
+    .join("")}</table>`;
+  const result = await sendHtmlEmail(env, to, { subject: `Pilot başvurusu: ${email}`, html }, ["pilot-application"]);
+  if (result !== "sent") console.error("[pro-interest] pilot notice not sent:", result);
 }
 
 export async function POST(req: NextRequest) {
@@ -97,14 +120,20 @@ export async function POST(req: NextRequest) {
       attributes: { ...attributes, SOURCE: "pro_waitlist", SIGNUP_SITE: "rakhuno.com" },
     }),
   });
-  if (create.status === 201) return NextResponse.json({ ok: true, saved: true, created: true });
+  if (create.status === 201) {
+    if (plan === "accountant_pilot") await notifyPilotApplication(env, email, attributes);
+    return NextResponse.json({ ok: true, saved: true, created: true });
+  }
 
   const update = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, {
     method: "PUT",
     headers,
     body: JSON.stringify({ attributes }),
   });
-  if (update.ok) return NextResponse.json({ ok: true, saved: true, created: false });
+  if (update.ok) {
+    if (plan === "accountant_pilot") await notifyPilotApplication(env, email, attributes);
+    return NextResponse.json({ ok: true, saved: true, created: false });
+  }
 
   console.error("[pro-interest]", create.status, update.status, await update.text());
   return NextResponse.json({ ok: true, saved: false });
